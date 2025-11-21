@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEKFAKTA-KU</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Tailwind config with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                        },
+                        hoax: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        },
+                        ai: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        malang: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background-attachment: fixed;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+        
+        .card-glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tab-active {
+            position: relative;
+            color: #3b82f6;
+        }
+        
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #3b82f6;
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hoax-gradient {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+        
+        .ai-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+        
+        .malang-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+        }
+        
+        .pulse-hoax {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .pulse-ai {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .floating-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        .hoax-glow {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+        
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+        
+        .result-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: top;
+        }
+        
+        .signature-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+        
+        .signature-hoax {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        
+        .signature-ai {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c4b5fd;
+        }
+        
+        .signature-malang {
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: #7dd3fc;
+        }
+        
+        .signature-general {
+            background: rgba(107, 114, 128, 0.15);
+            border: 1px solid rgba(107, 114, 128, 0.3);
+            color: #cbd5e1;
+        }
+        
+        .sentence-viz {
+            display: inline-block;
+            margin: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .sentence-high {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+        
+        .sentence-low {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        
+        .sentence-medium {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <main class="w-full max-w-4xl bg-gray-800/90 card-glass rounded-2xl shadow-2xl border border-gray-700 overflow-hidden relative">
+        
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-slate-800/90 to-slate-900/90 p-6 border-b border-gray-700 flex flex-col md:flex-row justify-between items-center relative">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-wide flex items-center justify-center md:justify-start">
+                    <span class="text-gradient mr-1">CEK</span>FAKTA-KU 
+                   
+                    </span>
+                </h1>
+                <p class="text-gray-400 text-sm mt-1">Platform Analisis Teks Ganda: Hoax & Pola AI</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex flex-col items-end">
+                    <p class="text-xs text-gray-500">Dibuat oleh</p>
+                    <p class="text-sm font-semibold text-gradient">Tim HYPER</p>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-xs text-gray-400">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex border-b border-gray-700 bg-gray-800/50">
+            <button id="tabHoax" onclick="switchMode('hoax')" class="flex-1 py-4 text-center font-semibold transition-all duration-300 tab-active relative">
+                <i class="fas fa-exclamation-triangle mr-2"></i> Deteksi Hoax
+            </button>
+            <button id="tabAI" onclick="switchMode('ai')" class="flex-1 py-4 text-center font-semibold transition-all duration-300 text-gray-400 relative">
+                <i class="fas fa-robot mr-2"></i> Deteksi Pola AI
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="p-6 md:p-8 min-h-[500px]">
+            
+            <!-- Hoax Panel -->
+            <div id="panelHoax" class="fade-in">
+                <div class="bg-gradient-to-r from-red-900/20 to-red-800/10 border border-red-500/30 p-4 rounded-lg mb-6">
+                    <p class="text-sm text-red-200">
+                        <i class="fas fa-bullseye mr-2"></i>
+                        <strong class="text-red-400">Fokus Analisis:</strong> Mendeteksi kata kunci provokatif, klaim tanpa bukti, desakan untuk menyebarkan, dan isu lokal (Malang/Jatim).
+                    </p>
+                </div>
+                
+                <div class="relative">
+                    <textarea 
+                        id="inputHoax" 
+                        class="w-full h-40 p-4 bg-gray-700/50 text-white rounded-xl border border-gray-600 focus:border-red-500 focus:outline-none mb-4 placeholder-gray-500 transition-all duration-300 resize-none" 
+                        placeholder="Tempel berita atau pesan WhatsApp yang mencurigakan di sini..."></textarea>
+                    <div class="absolute bottom-3 right-3 text-gray-500 text-xs">
+                        <span id="charCountHoax">0</span>/5000
+                    </div>
+                </div>
+                
+                <button onclick="analisisHoax()" class="w-full btn-primary text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all mb-4 relative overflow-hidden">
+                    <i class="fas fa-search mr-2"></i> 🔍 Cek Potensi Hoax
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </button>
+
+                <div id="resultHoax" class="hidden result-card"></div>
+            </div>
+
+            <!-- AI Panel -->
+            <div id="panelAI" class="hidden fade-in">
+                <div class="bg-gradient-to-r from-purple-900/20 to-purple-800/10 border border-purple-500/30 p-4 rounded-lg mb-6">
+                    <p class="text-sm text-purple-200">
+                        <i class="fas fa-brain mr-2"></i>
+                        <strong class="text-purple-400">Fokus Analisis:</strong> Mendeteksi "Kesempurnaan Tidak Wajar". Mencari pola kalimat yang terlalu seragam (robotik) dan penggunaan kata sambung kaku khas LLM.
+                    </p>
+                </div>
+
+                <div class="relative">
+                    <textarea 
+                        id="inputAI" 
+                        class="w-full h-40 p-4 bg-gray-700/50 text-white rounded-xl border border-gray-600 focus:border-purple-500 focus:outline-none mb-4 placeholder-gray-500 transition-all duration-300 resize-none" 
+                        placeholder="Tempel teks artikel atau esai yang ingin dicek keasliannya..."></textarea>
+                    <div class="absolute bottom-2 right-3 text-gray-500 text-xs">
+                        <span id="charCountAI">0</span>/5000
+                    </div>
+                </div>
+                
+                <button onclick="analisisAI()" class="w-full btn-secondary text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all mb-4 relative overflow-hidden">
+                    <i class="fas fa-cogs mr-2"></i> 🧠 Analisis Pola Bahasa
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </button>
+
+                <div id="resultAI" class="hidden result-card"></div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900/80 p-4 text-center border-t border-gray-700 text-xs text-gray-500">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    &copy; 2025 Tim HYPER | SMK TELKOM MALANG
+                </div>
+                <div class="mt-2 md:mt-0">
+                    <span class="inline-flex items-center">
+                        <i class="fas fa-map-marker-alt text-malang-500 mr-1"></i>
+                        <span>Kota Malang, Jawa Timur</span>
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+        <div class="text-center">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+            <p class="text-white text-lg">Menganalisis Teks...</p>
+            <p class="text-gray-400 text-sm mt-2">Harap tunggu sebentar</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Character counter
+        document.getElementById('inputHoax').addEventListener('input', function() {
+            const count = this.value.length;
+            document.getElementById('charCountHoax').textContent = count;
+            if (count > 5000) {
+                this.value = this.value.substring(0, 5000);
+                document.getElementById('charCountHoax').textContent = '5000';
+            }
+        });
+        
+        document.getElementById('inputAI').addEventListener('input', function() {
+            const count = this.value.length;
+            document.getElementById('charCountAI').textContent = count;
+            if (count > 5000) {
+                this.value = this.value.substring(0, 5000);
+                document.getElementById('charCountAI').textContent = '5000';
+            }
+        });
+    </script>
+</body>
+</html>
